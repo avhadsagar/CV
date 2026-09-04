@@ -1,0 +1,44 @@
+:host {
+  display: block;
+}
+
+.edu-card {
+  display: flex;
+  gap: 1rem;
+  padding: 1.4rem 1.5rem;
+  border-radius: 1.15rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.edu-card:hover {
+  transform: translateY(-5px);
+  border-color: #bfdbfe;
+  box-shadow: 0 16px 32px rgba(15, 23, 42, 0.1);
+}
+
+.edu-card__icon {
+  width: 3rem;
+  height: 3rem;
+  flex: 0 0 3rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.9rem;
+  background: #eff6ff;
+  color: var(--accent);
+  font-size: 1.2rem;
+}
+
+.edu-card h3 {
+  margin: 0;
+  color: var(--navy);
+}
+
+.edu-card p,
+.edu-card span {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--muted);
+}

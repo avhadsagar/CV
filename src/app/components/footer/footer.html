@@ -1,0 +1,23 @@
+<footer class="footer">
+  <div class="container footer__inner">
+    <div>
+      <p class="footer__name">{{ profile.name }}</p>
+      <p class="footer__title">{{ profile.title }}</p>
+    </div>
+
+    <div class="footer__social">
+      @for (link of profile.socialLinks; track link.label) {
+        <a
+          [href]="link.href"
+          [attr.aria-label]="link.label"
+          [attr.target]="link.external ? '_blank' : null"
+          [attr.rel]="link.external ? 'noopener noreferrer' : null"
+        >
+          <i [class]="link.icon" aria-hidden="true"></i>
+        </a>
+      }
+    </div>
+
+    <p class="footer__copy">© {{ year }} {{ profile.name }}. All rights reserved.</p>
+  </div>
+</footer>

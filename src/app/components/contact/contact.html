@@ -1,0 +1,50 @@
+<section id="contact" class="section section--muted">
+  <div class="container">
+    <app-section-heading
+      eyebrow="Get in touch"
+      title="Contact"
+      subtitle="Use the details from my resume to get in touch."
+    />
+
+    <div class="row justify-content-center">
+      <div class="col-lg-6" appReveal>
+        <article class="surface-card">
+          <ul class="contact-list">
+            <li>
+              <i class="pi pi-envelope" aria-hidden="true"></i>
+              <div>
+                <span>Email</span>
+                <a [href]="'mailto:' + profile.contact.email">{{ profile.contact.email }}</a>
+              </div>
+            </li>
+            <li>
+              <i class="pi pi-phone" aria-hidden="true"></i>
+              <div>
+                <span>Phone</span>
+                <a [href]="profile.contact.phoneHref">{{ profile.contact.phone }}</a>
+              </div>
+            </li>
+            <li>
+              <i class="pi pi-map-marker" aria-hidden="true"></i>
+              <div>
+                <span>Location</span>
+                <strong>{{ profile.contact.location }}</strong>
+              </div>
+            </li>
+            @if (profile.contact.linkedinUrl) {
+              <li>
+                <i class="pi pi-linkedin" aria-hidden="true"></i>
+                <div>
+                  <span>LinkedIn</span>
+                  <a [href]="profile.contact.linkedinUrl" target="_blank" rel="noopener noreferrer">
+                    linkedin.com/in/sagar-avhad-b933ba2a4
+                  </a>
+                </div>
+              </li>
+            }
+          </ul>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>

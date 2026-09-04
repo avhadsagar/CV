@@ -1,0 +1,70 @@
+<section id="about" class="section">
+  <div class="container">
+    <app-section-heading
+      eyebrow="About"
+      title="About Me"
+      subtitle="A concise snapshot from my resume."
+    />
+
+    <div class="row g-4">
+      <div class="col-lg-7" appReveal>
+        <article class="surface-card h-100">
+          <p class="about__text">{{ profile.about }}</p>
+          <p class="about__strength">{{ profile.strength }}</p>
+        </article>
+      </div>
+      <div class="col-lg-5" appReveal [revealDelay]="140" revealFrom="right">
+        <article class="surface-card h-100">
+          <ul class="about__facts">
+            <li>
+              <i class="pi pi-map-marker" aria-hidden="true"></i>
+              <div>
+                <span>Location</span>
+                <strong>{{ profile.contact.location }}</strong>
+              </div>
+            </li>
+            <li>
+              <i class="pi pi-envelope" aria-hidden="true"></i>
+              <div>
+                <span>Email</span>
+                <a [href]="'mailto:' + profile.contact.email">{{ profile.contact.email }}</a>
+              </div>
+            </li>
+            @if (profile.contact.linkedinUrl) {
+              <li>
+                <i class="pi pi-linkedin" aria-hidden="true"></i>
+                <div>
+                  <span>LinkedIn</span>
+                  <a [href]="profile.contact.linkedinUrl" target="_blank" rel="noopener noreferrer">
+                    linkedin.com/in/sagar-avhad-b933ba2a4
+                  </a>
+                </div>
+              </li>
+            }
+            <li>
+              <i class="pi pi-phone" aria-hidden="true"></i>
+              <div>
+                <span>Phone</span>
+                <a [href]="profile.contact.phoneHref">{{ profile.contact.phone }}</a>
+              </div>
+            </li>
+            <li>
+              <i class="pi pi-book" aria-hidden="true"></i>
+              <div>
+                <span>Education</span>
+                <strong>{{ profile.education[0].degree }}</strong>
+              </div>
+            </li>
+            <li>
+              <i class="pi pi-comments" aria-hidden="true"></i>
+              <div>
+                <span>Languages</span>
+                <strong>{{ profile.languages.join(', ') }}</strong>
+              </div>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>

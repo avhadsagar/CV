@@ -1,0 +1,111 @@
+:host {
+  display: block;
+}
+
+#experience {
+  background-image: linear-gradient(rgba(238, 243, 251, 0.88), rgba(238, 243, 251, 0.88)), url('../../../assets/images/experience-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 1.4rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0.55rem;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  width: 2px;
+  background: #bfdbfe;
+}
+
+.timeline__item {
+  position: relative;
+  padding-left: 2.2rem;
+}
+
+.timeline__marker {
+  position: absolute;
+  left: 0.28rem;
+  top: 1.35rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px #dbeafe;
+  animation: marker-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes marker-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px #dbeafe;
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(191, 219, 254, 0.45);
+  }
+}
+
+.timeline__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.timeline__meta h3 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 1.08rem;
+}
+
+.timeline__meta span {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.timeline__role {
+  margin: 0.35rem 0 0.8rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.timeline ul {
+  margin: 0.85rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.chips {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.chip {
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+@media (max-width: 767.98px) {
+  .timeline::before {
+    display: none;
+  }
+
+  .timeline__item {
+    padding-left: 0;
+  }
+
+  .timeline__marker {
+    display: none;
+  }
+}

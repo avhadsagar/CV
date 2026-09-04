@@ -1,0 +1,82 @@
+:host {
+  display: block;
+}
+
+#skills {
+  background-image: linear-gradient(rgba(238, 243, 251, 0.88), rgba(238, 243, 251, 0.88)), url('../../../assets/images/skills-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.skill-card {
+  height: 100%;
+  padding: 1.2rem 1rem;
+  border-radius: 1rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  text-align: center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  border-color: #bfdbfe;
+  box-shadow: 0 16px 30px rgba(15, 23, 42, 0.1);
+}
+
+.skill-card i {
+  font-size: 1.35rem;
+  color: var(--accent);
+  display: inline-block;
+  transition: transform 0.28s ease;
+}
+
+.skill-card:hover i {
+  transform: scale(1.18) rotate(-8deg);
+}
+
+.skill-card h3 {
+  margin: 0.7rem 0 0;
+  font-size: 0.98rem;
+  color: var(--navy);
+}
+
+.skill-card span {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.extra {
+  margin-top: 2rem;
+}
+
+.extra p {
+  margin: 0 0 0.7rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.chip {
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.chip:hover {
+  transform: translateY(-2px);
+  background: #dbeafe;
+}

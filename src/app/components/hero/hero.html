@@ -1,0 +1,54 @@
+<section id="home" class="hero" aria-label="Introduction">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="hero__dots" aria-hidden="true"></div>
+  <div class="hero__orb hero__orb--one" aria-hidden="true"></div>
+  <div class="hero__orb hero__orb--two" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7 hero__copy">
+        <p class="hero__hello">Hello, I am</p>
+        <h1 class="hero__name">{{ profile.name }}</h1>
+        <p class="hero__title">{{ profile.title }}</p>
+        <p class="hero__intro">{{ profile.shortIntro }}</p>
+
+        <div class="hero__actions">
+          <a class="btn-cv" [href]="profile.cvPath" [download]="profile.cvFileName">
+            <i class="pi pi-download" aria-hidden="true"></i>
+            Download CV
+          </a>
+          <button class="btn-ghost" type="button" (click)="goToContact()">
+            Contact Me
+          </button>
+        </div>
+
+        <div class="hero__social">
+          @for (link of profile.socialLinks; track link.label) {
+            <a
+              [href]="link.href"
+              [attr.aria-label]="link.label"
+              [attr.target]="link.external ? '_blank' : null"
+              [attr.rel]="link.external ? 'noopener noreferrer' : null"
+            >
+              <i [class]="link.icon" aria-hidden="true"></i>
+            </a>
+          }
+        </div>
+      </div>
+
+      <div class="col-lg-5 d-flex justify-content-center">
+        <div class="portrait">
+          <div class="portrait__ring">
+            <img
+              class="portrait__img"
+              [src]="profile.profileImage"
+              [alt]="'Portrait of ' + profile.name"
+              width="320"
+              height="320"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

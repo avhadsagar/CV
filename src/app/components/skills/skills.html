@@ -1,0 +1,32 @@
+<section id="skills" class="section section--muted">
+  <div class="container">
+    <app-section-heading
+      eyebrow="Capabilities"
+      title="Technical Skills"
+      subtitle="Technologies listed on my resume, including version control tools."
+    />
+
+    <div class="row g-3">
+      @for (skill of profile.skills; track skill.name; let i = $index) {
+        <div class="col-6 col-md-4 col-lg-3" appReveal [revealDelay]="i * 70">
+          <article class="skill-card">
+            <i [class]="skill.icon" aria-hidden="true"></i>
+            <h3>{{ skill.name }}</h3>
+            @if (skill.note) {
+              <span>{{ skill.note }}</span>
+            }
+          </article>
+        </div>
+      }
+    </div>
+
+    <div class="extra" appReveal>
+      <p>Additional skills</p>
+      <div class="chips">
+        @for (item of profile.additionalSkills; track item) {
+          <span class="chip">{{ item }}</span>
+        }
+      </div>
+    </div>
+  </div>
+</section>

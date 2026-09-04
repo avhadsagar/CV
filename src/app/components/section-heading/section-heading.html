@@ -1,0 +1,9 @@
+<div class="heading" [class.heading--light]="light()" appReveal>
+  @if (eyebrow()) {
+    <p class="heading__eyebrow">{{ eyebrow() }}</p>
+  }
+  <h2 class="heading__title">{{ title() }}</h2>
+  @if (subtitle()) {
+    <p class="heading__subtitle">{{ subtitle() }}</p>
+  }
+</div>

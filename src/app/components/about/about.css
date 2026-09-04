@@ -1,0 +1,52 @@
+:host {
+  display: block;
+}
+
+.about__text,
+.about__strength {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.8;
+}
+
+.about__strength {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.about__facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.05rem;
+}
+
+.about__facts li {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+}
+
+.about__facts i {
+  color: var(--accent);
+  font-size: 1.05rem;
+  margin-top: 0.2rem;
+}
+
+.about__facts span {
+  display: block;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.about__facts strong,
+.about__facts a {
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: none;
+}
