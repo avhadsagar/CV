@@ -1,59 +1,64 @@
-# Cv
+# Sagar Avhad — Resume Portfolio
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.17.
+Angular 21 personal resume/portfolio site for **Sagar Avhad**. Content is taken from the provided resume PDF. The layout uses a dark navy hero, bright blue accents, and light content cards.
 
-## Development server
+## Prerequisites
 
-To start a local development server, run:
+- Node.js 20+
+- npm 11+
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Install
 
 ```bash
-ng generate component component-name
+npm install
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Run locally
 
 ```bash
-ng generate --help
+npm start
 ```
 
-## Building
+Open [http://localhost:4200/](http://localhost:4200/).
 
-To build the project run:
+## Production build
 
 ```bash
-ng build
+npm run build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+SSR preview after a production build:
 
 ```bash
-ng test
+npm run serve:ssr:cv
 ```
 
-## Running end-to-end tests
+## Where to place assets
 
-For end-to-end (e2e) testing, run:
+### Profile photo
 
-```bash
-ng e2e
-```
+Replace the placeholder monogram with your photo:
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+1. Add a square image named `profile.jpg` (or `.png` / `.webp`) in:
+   - `public/images/profile.jpg`
+2. Update `profileImage` in `src/app/data/profile.data.ts` to `images/profile.jpg`.
 
-## Additional Resources
+### Resume / Download CV
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+The Download CV buttons use:
+
+- `public/resume/Sagar-Avhad-Resume.pdf`
+
+A copy also lives at `src/assets/resume/Sagar-Avhad-Resume.pdf`. To refresh the download file, replace both copies with your latest PDF, or keep `public/resume/` as the live download target (`cvPath` in `profile.data.ts`).
+
+LinkedIn and GitHub are omitted because they are not on the provided resume.
+
+## Contact form
+
+The form uses Angular reactive validation. Submitting does **not** send email. Connect `ContactService.submit()` to an API later.
+
+## Stack
+
+- Angular 21, TypeScript, HTML5, CSS3
+- Bootstrap 5 (layout)
+- PrimeNG / PrimeIcons (form controls and icons)
