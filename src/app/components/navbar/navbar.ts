@@ -14,13 +14,17 @@ export class Navbar {
   private readonly platformId = inject(PLATFORM_ID);
   readonly menuOpen = signal(false);
   readonly scrolled = signal(false);
+  readonly progress = signal(0);
 
   @HostListener('window:scroll')
   onScroll(): void {
     if (!isPlatformBrowser(this.platformId)) {
       return;
     }
-    this.scrolled.set(window.scrollY > 12);
+    const scrollTop = window.scrollY;
+    this.scrolled.set(scrollTop > 12);
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    this.progress.set(maxScroll > 0 ? Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)) : 0);
   }
 
   goTo(id: string): void {

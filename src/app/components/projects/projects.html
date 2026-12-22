@@ -3,43 +3,138 @@
     <app-section-heading
       eyebrow="Selected work"
       title="Projects"
-      subtitle="Work described on my resume. Demo and GitHub buttons appear only when a real link is available."
+      subtitle="Enterprise platforms, educational portals, and full-stack web applications I have built and contributed to."
     />
 
+    <div class="filter-tabs" role="tablist" aria-label="Filter projects by stack">
+      @for (category of categories; track category) {
+        <button
+          class="filter-tab"
+          type="button"
+          role="tab"
+          [class.is-active]="selectedCategory() === category"
+          [attr.aria-selected]="selectedCategory() === category"
+          (click)="selectCategory(category)"
+        >
+          {{ category }}
+        </button>
+      }
+    </div>
+
     <div class="row g-4">
-      @for (project of profile.projects; track project.name; let i = $index) {
-        <div class="col-md-6" appReveal [revealDelay]="i * 120" [revealFrom]="i % 2 === 0 ? 'left' : 'right'">
-          <article class="project-card">
-            <div class="project-card__icon" aria-hidden="true">
-              <i [class]="project.icon"></i>
+      @for (project of filteredProjects(); track project.name; let i = $index) {
+        <div [class]="isFeaturedLayout(project) ? 'col-12' : 'col-md-6'">
+          <article
+            class="project-card"
+            [class.project-card--featured]="isFeaturedLayout(project)"
+            [style.animation-delay.ms]="i * 60"
+          >
+            <div class="project-card__top">
+              <div class="project-card__icon" aria-hidden="true">
+                <i [class]="project.icon"></i>
+              </div>
+              <div class="project-card__badges">
+                @if (project.featured) {
+                  <span class="project-badge project-badge--featured">Featured</span>
+                }
+                <span class="project-badge">{{ project.category }}</span>
+              </div>
             </div>
-            <h3>{{ project.name }}</h3>
-            <p>{{ project.description }}</p>
-            @if (project.technologies.length) {
-              <div class="chips">
-                @for (tech of project.technologies; track tech) {
-                  <span class="chip">{{ tech }}</span>
+
+            <div class="project-card__body">
+              <div>
+                <h3>{{ project.name }}</h3>
+                <p>{{ project.description }}</p>
+                @if (project.technologies.length) {
+                  <div class="chips">
+                    @for (tech of project.technologies; track tech) {
+                      <span class="chip">{{ tech }}</span>
+                    }
+                  </div>
                 }
               </div>
-            }
-            <ul>
-              @for (item of project.contributions; track item) {
-                <li>{{ item }}</li>
-              }
-            </ul>
-            @if (project.githubUrl || project.demoUrl) {
-              <div class="project-card__links">
-                @if (project.githubUrl) {
-                  <a [href]="project.githubUrl" target="_blank" rel="noopener noreferrer">GitHub</a>
-                }
-                @if (project.demoUrl) {
-                  <a [href]="project.demoUrl" target="_blank" rel="noopener noreferrer">Live demo</a>
-                }
+
+              <div class="project-card__side">
+                <ul>
+                  @for (item of project.contributions; track item) {
+                    <li>{{ item }}</li>
+                  }
+                </ul>
+
+                <div class="project-card__links">
+                  <button class="project-link project-link--primary" type="button" (click)="openProject(project)">
+                    <i class="pi pi-info-circle" aria-hidden="true"></i>
+                    View Details
+                  </button>
+                  @if (project.githubUrl) {
+                    <a class="project-link" [href]="project.githubUrl" target="_blank" rel="noopener noreferrer">
+                      <i class="pi pi-github" aria-hidden="true"></i>
+                      GitHub
+                    </a>
+                  }
+                  @if (project.demoUrl) {
+                    <a class="project-link" [href]="project.demoUrl" target="_blank" rel="noopener noreferrer">
+                      <i class="pi pi-external-link" aria-hidden="true"></i>
+                      Live Demo
+                    </a>
+                  }
+                </div>
               </div>
-            }
+            </div>
           </article>
         </div>
       }
     </div>
   </div>
 </section>
+
+@if (activeProject(); as project) {
+  <div class="modal-backdrop" role="dialog" aria-modal="true" [attr.aria-label]="project.name" (click)="closeProject()">
+    <div class="modal-panel" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <span class="project-badge">{{ project.category }}</span>
+          <h3 class="mt-2">{{ project.name }}</h3>
+        </div>
+        <button class="modal-close" type="button" aria-label="Close project details" (click)="closeProject()">
+          <i class="pi pi-times" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <p class="project-modal__desc">{{ project.description }}</p>
+
+      @if (project.technologies.length) {
+        <h4 class="project-modal__heading">Technologies</h4>
+        <div class="chips">
+          @for (tech of project.technologies; track tech) {
+            <span class="chip">{{ tech }}</span>
+          }
+        </div>
+      }
+
+      <h4 class="project-modal__heading">Key Contributions</h4>
+      <ul class="project-modal__list">
+        @for (item of project.contributions; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+
+      @if (project.githubUrl || project.demoUrl) {
+        <div class="project-card__links mt-4">
+          @if (project.githubUrl) {
+            <a class="btn-cv" [href]="project.githubUrl" target="_blank" rel="noopener noreferrer">
+              <i class="pi pi-github" aria-hidden="true"></i>
+              GitHub Repository
+            </a>
+          }
+          @if (project.demoUrl) {
+            <a class="project-link project-link--primary" [href]="project.demoUrl" target="_blank" rel="noopener noreferrer">
+              <i class="pi pi-external-link" aria-hidden="true"></i>
+              Live Demo
+            </a>
+          }
+        </div>
+      }
+    </div>
+  </div>
+}
