@@ -41,7 +41,6 @@ export class CursorGlow implements OnDestroy {
     }
 
     this.enabled = true;
-    document.documentElement.classList.add('has-cursor-glow');
     window.addEventListener('pointermove', this.onPointerMove, { passive: true });
     window.addEventListener('pointerdown', this.onPointerDown, { passive: true });
     window.addEventListener('pointerup', this.onPointerUp, { passive: true });
@@ -57,7 +56,6 @@ export class CursorGlow implements OnDestroy {
     }
 
     this.enabled = false;
-    document.documentElement.classList.remove('has-cursor-glow');
     window.removeEventListener('pointermove', this.onPointerMove);
     window.removeEventListener('pointerdown', this.onPointerDown);
     window.removeEventListener('pointerup', this.onPointerUp);

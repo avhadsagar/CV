@@ -1,5 +1,14 @@
+export type SkillCategory = 'Frontend' | 'Backend & DB' | 'AI & Prompt' | 'Tools & Git';
+
+export type ProjectCategory = 'Angular' | 'React / Next.js' | 'Full-Stack';
+
 export interface NavItem {
   id: string;
+  label: string;
+}
+
+export interface StatItem {
+  value: string;
   label: string;
 }
 
@@ -13,6 +22,7 @@ export interface SocialLink {
 export interface SkillItem {
   name: string;
   icon: string;
+  category: SkillCategory;
   note?: string;
 }
 
@@ -27,10 +37,12 @@ export interface ExperienceItem {
 
 export interface ProjectItem {
   name: string;
+  category: ProjectCategory;
   description: string;
   technologies: string[];
   contributions: string[];
   icon: string;
+  featured?: boolean;
   githubUrl?: string;
   demoUrl?: string;
 }
@@ -54,12 +66,15 @@ export interface ContactInfo {
 export interface ProfileData {
   name: string;
   title: string;
+  roles: string[];
+  availability?: string;
   shortIntro: string;
   about: string;
   strength: string;
   profileImage: string;
   cvPath: string;
   cvFileName: string;
+  stats: StatItem[];
   contact: ContactInfo;
   languages: string[];
   additionalSkills: string[];

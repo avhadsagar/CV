@@ -3,7 +3,7 @@
 }
 
 #experience {
-  background-image: linear-gradient(rgba(238, 243, 251, 0.88), rgba(238, 243, 251, 0.88)), url('../../../assets/images/experience-bg.jpg');
+  background-image: linear-gradient(var(--overlay-tint), var(--overlay-tint)), url('../../../assets/images/experience-bg.jpg');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -22,7 +22,7 @@
   top: 0.4rem;
   bottom: 0.4rem;
   width: 2px;
-  background: #bfdbfe;
+  background: var(--timeline-line);
 }
 
 .timeline__item {
@@ -38,17 +38,17 @@
   height: 0.7rem;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 4px #dbeafe;
+  box-shadow: 0 0 0 4px var(--marker-ring);
   animation: marker-pulse 2.4s ease-in-out infinite;
 }
 
 @keyframes marker-pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 4px #dbeafe;
+    box-shadow: 0 0 0 4px var(--marker-ring);
   }
   50% {
-    box-shadow: 0 0 0 8px rgba(191, 219, 254, 0.45);
+    box-shadow: 0 0 0 8px rgba(59, 130, 246, 0.22);
   }
 }
 
@@ -66,7 +66,7 @@
 }
 
 .timeline__meta span {
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 700;
   font-size: 0.9rem;
 }
@@ -80,20 +80,32 @@
 .timeline ul {
   margin: 0.85rem 0 0;
   padding-left: 1.1rem;
+  color: var(--text);
+}
+
+.timeline li + li {
+  margin-top: 0.35rem;
 }
 
 .chips {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.45rem;
 }
 
 .chip {
   padding: 0.28rem 0.65rem;
   border-radius: 999px;
-  background: #eff6ff;
-  color: #1d4ed8;
+  background: var(--accent-soft);
+  color: var(--accent-text);
   font-size: 0.78rem;
   font-weight: 600;
+}
+
+@media (max-width: 991.98px) {
+  #experience {
+    background-attachment: scroll;
+  }
 }
 
 @media (max-width: 767.98px) {

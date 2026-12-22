@@ -3,15 +3,31 @@
     <app-section-heading
       eyebrow="Capabilities"
       title="Technical Skills"
-      subtitle="Technologies listed on my resume, including version control tools."
+      subtitle="Core frontend, backend, database, AI prompting, and collaboration tools I work with."
     />
 
+    <div class="filter-tabs" role="tablist" aria-label="Filter skills by category">
+      @for (category of categories; track category) {
+        <button
+          class="filter-tab"
+          type="button"
+          role="tab"
+          [class.is-active]="selectedCategory() === category"
+          [attr.aria-selected]="selectedCategory() === category"
+          (click)="selectCategory(category)"
+        >
+          {{ category }}
+        </button>
+      }
+    </div>
+
     <div class="row g-3">
-      @for (skill of profile.skills; track skill.name; let i = $index) {
-        <div class="col-6 col-md-4 col-lg-3" appReveal [revealDelay]="i * 70">
-          <article class="skill-card">
+      @for (skill of filteredSkills(); track skill.name; let i = $index) {
+        <div class="col-6 col-md-4 col-lg-3">
+          <article class="skill-card" [style.animation-delay.ms]="i * 35">
             <i [class]="skill.icon" aria-hidden="true"></i>
             <h3>{{ skill.name }}</h3>
+            <span class="skill-card__cat">{{ skill.category }}</span>
             @if (skill.note) {
               <span>{{ skill.note }}</span>
             }
@@ -21,7 +37,7 @@
     </div>
 
     <div class="extra" appReveal>
-      <p>Additional skills</p>
+      <p>Additional strengths</p>
       <div class="chips">
         @for (item of profile.additionalSkills; track item) {
           <span class="chip">{{ item }}</span>

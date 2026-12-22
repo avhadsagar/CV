@@ -3,6 +3,13 @@ import { ProfileData } from '../models/profile.model';
 export const PROFILE: ProfileData = {
   name: 'Sagar Avhad',
   title: 'Software Developer | Prompt Engineer',
+  roles: [
+    'Software Developer',
+    'Prompt Engineer',
+    'Angular & React Developer',
+    'Full-Stack Web Developer',
+  ],
+  availability: 'Open to Opportunities',
   shortIntro:
     'Passionate software developer and prompt engineer skilled in Angular, React.js, Next.js, and Node.js, with experience on job portal, education LMS, and enterprise management projects.',
   about:
@@ -12,6 +19,12 @@ export const PROFILE: ProfileData = {
   profileImage: 'images/image%20my.jpg',
   cvPath: 'resume/Sagar%20Avhad%20Resume%20(2).pdf',
   cvFileName: 'Sagar Avhad Resume (2).pdf',
+  stats: [
+    { value: '5+', label: 'Key Projects' },
+    { value: '20+', label: 'Skills & Tools' },
+    { value: '3+', label: 'Core Frameworks' },
+    { value: '2026', label: 'BCA Graduate' },
+  ],
   contact: {
     email: 'avhadsagar341@gmail.com',
     phone: '+91 93227 33639',
@@ -49,22 +62,26 @@ export const PROFILE: ProfileData = {
     },
   ],
   skills: [
-    { name: 'Angular', icon: 'pi pi-desktop' },
-    { name: 'JavaScript', icon: 'pi pi-code' },
-    { name: 'TypeScript', icon: 'pi pi-file-edit' },
-    { name: 'React.js', icon: 'pi pi-sync' },
-    { name: 'Next.js', icon: 'pi pi-globe' },
-    { name: 'HTML5', icon: 'pi pi-file' },
-    { name: 'CSS3', icon: 'pi pi-palette' },
-    { name: 'Bootstrap', icon: 'pi pi-th-large' },
-    { name: 'PrimeNG', icon: 'pi pi-star' },
-    { name: 'UI Design', icon: 'pi pi-window-maximize' },
-    { name: 'Node.js', icon: 'pi pi-bolt' },
-    { name: 'SQL', icon: 'pi pi-database' },
-    { name: 'PostgreSQL', icon: 'pi pi-table' },
-    { name: 'GitHub', icon: 'pi pi-github' },
-    { name: 'GitLab', icon: 'pi pi-server' },
-    { name: 'Bitbucket', icon: 'pi pi-cloud' },
+    { name: 'Angular', icon: 'pi pi-desktop', category: 'Frontend' },
+    { name: 'JavaScript', icon: 'pi pi-code', category: 'Frontend' },
+    { name: 'TypeScript', icon: 'pi pi-file-edit', category: 'Frontend' },
+    { name: 'React.js', icon: 'pi pi-sync', category: 'Frontend' },
+    { name: 'Next.js', icon: 'pi pi-globe', category: 'Frontend' },
+    { name: 'HTML5', icon: 'pi pi-file', category: 'Frontend' },
+    { name: 'CSS3', icon: 'pi pi-palette', category: 'Frontend' },
+    { name: 'Bootstrap', icon: 'pi pi-th-large', category: 'Frontend' },
+    { name: 'PrimeNG', icon: 'pi pi-star', category: 'Frontend' },
+    { name: 'UI Design', icon: 'pi pi-window-maximize', category: 'Frontend' },
+    { name: 'Node.js', icon: 'pi pi-bolt', category: 'Backend & DB' },
+    { name: 'REST APIs', icon: 'pi pi-share-alt', category: 'Backend & DB' },
+    { name: 'SQL', icon: 'pi pi-database', category: 'Backend & DB' },
+    { name: 'PostgreSQL', icon: 'pi pi-table', category: 'Backend & DB' },
+    { name: 'Prompt Engineering', icon: 'pi pi-sparkles', category: 'AI & Prompt' },
+    { name: 'LLM Workflows', icon: 'pi pi-microchip-ai', category: 'AI & Prompt' },
+    { name: 'AI-Assisted Dev', icon: 'pi pi-bolt', category: 'AI & Prompt' },
+    { name: 'GitHub', icon: 'pi pi-github', category: 'Tools & Git' },
+    { name: 'GitLab', icon: 'pi pi-server', category: 'Tools & Git' },
+    { name: 'Bitbucket', icon: 'pi pi-cloud', category: 'Tools & Git' },
   ],
   experience: [
     {
@@ -130,6 +147,8 @@ export const PROFILE: ProfileData = {
   projects: [
     {
       name: 'Simplify VMS — Custom Field Module',
+      category: 'Angular',
+      featured: true,
       description:
         'Vendor Management System work focused on collecting extra job-related information and supporting a multi-role hiring workflow.',
       technologies: ['Angular'],
@@ -141,9 +160,10 @@ export const PROFILE: ProfileData = {
     },
     {
       name: 'International LMS',
+      category: 'Full-Stack',
       description:
         'International Learning Management System project with contributions across backend and frontend development.',
-      technologies: [],
+      technologies: ['Frontend', 'Backend'],
       contributions: [
         'Contributed to both backend and frontend development for an international LMS.',
       ],
@@ -151,6 +171,7 @@ export const PROFILE: ProfileData = {
     },
     {
       name: 'Activity Management Portal',
+      category: 'Full-Stack',
       description:
         'Educational web application designed for students from Grade 1 to Grade 10.',
       technologies: ['Angular', 'TypeScript', 'Node.js', 'HTML', 'CSS', 'REST API'],
@@ -162,6 +183,7 @@ export const PROFILE: ProfileData = {
     },
     {
       name: 'BoardView',
+      category: 'React / Next.js',
       description:
         'Enterprise management platform spanning HRMS, School, Exam, KRA, and Storage Management modules.',
       technologies: ['React.js', 'JavaScript', 'TypeScript', 'HTML', 'CSS', 'REST API'],
@@ -173,6 +195,7 @@ export const PROFILE: ProfileData = {
     },
     {
       name: 'Website Development (Next.js)',
+      category: 'React / Next.js',
       description:
         'Full-stack website development with responsive user interfaces, backend logic, and API integration.',
       technologies: ['Next.js'],

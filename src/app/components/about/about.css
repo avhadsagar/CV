@@ -49,4 +49,10 @@
   color: var(--navy);
   font-weight: 600;
   text-decoration: none;
+  word-break: break-word;
+}
+
+.about__facts a:hover {
+  color: var(--accent-text);
+  text-decoration: underline;
 }
