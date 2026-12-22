@@ -186,32 +186,6 @@
   color: #fff;
 }
 
-.project-modal__desc {
-  margin: 1rem 0 0;
-  color: var(--text);
-  line-height: 1.75;
-}
-
-.project-modal__heading {
-  margin: 1.35rem 0 0.6rem;
-  color: var(--navy);
-  font-size: 0.95rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.project-modal__list {
-  margin: 0;
-  padding-left: 1.2rem;
-  color: var(--text);
-  line-height: 1.7;
-}
-
-.project-modal__list li + li {
-  margin-top: 0.4rem;
-}
-
 @media (min-width: 992px) {
   .project-card--featured .project-card__body {
     display: grid;

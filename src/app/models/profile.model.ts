@@ -67,7 +67,6 @@ export interface ProfileData {
   name: string;
   title: string;
   roles: string[];
-  availability?: string;
   shortIntro: string;
   about: string;
   strength: string;
