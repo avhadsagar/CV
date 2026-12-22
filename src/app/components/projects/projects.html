@@ -61,24 +61,22 @@
                   }
                 </ul>
 
-                <div class="project-card__links">
-                  <button class="project-link project-link--primary" type="button" (click)="openProject(project)">
-                    <i class="pi pi-info-circle" aria-hidden="true"></i>
-                    View Details
-                  </button>
-                  @if (project.githubUrl) {
-                    <a class="project-link" [href]="project.githubUrl" target="_blank" rel="noopener noreferrer">
-                      <i class="pi pi-github" aria-hidden="true"></i>
-                      GitHub
-                    </a>
-                  }
-                  @if (project.demoUrl) {
-                    <a class="project-link" [href]="project.demoUrl" target="_blank" rel="noopener noreferrer">
-                      <i class="pi pi-external-link" aria-hidden="true"></i>
-                      Live Demo
-                    </a>
-                  }
-                </div>
+                @if (project.githubUrl || project.demoUrl) {
+                  <div class="project-card__links">
+                    @if (project.githubUrl) {
+                      <a class="project-link" [href]="project.githubUrl" target="_blank" rel="noopener noreferrer">
+                        <i class="pi pi-github" aria-hidden="true"></i>
+                        GitHub
+                      </a>
+                    }
+                    @if (project.demoUrl) {
+                      <a class="project-link project-link--primary" [href]="project.demoUrl" target="_blank" rel="noopener noreferrer">
+                        <i class="pi pi-external-link" aria-hidden="true"></i>
+                        Live Demo
+                      </a>
+                    }
+                  </div>
+                }
               </div>
             </div>
           </article>
@@ -87,54 +85,3 @@
     </div>
   </div>
 </section>
-
-@if (activeProject(); as project) {
-  <div class="modal-backdrop" role="dialog" aria-modal="true" [attr.aria-label]="project.name" (click)="closeProject()">
-    <div class="modal-panel" (click)="$event.stopPropagation()">
-      <div class="modal-header">
-        <div>
-          <span class="project-badge">{{ project.category }}</span>
-          <h3 class="mt-2">{{ project.name }}</h3>
-        </div>
-        <button class="modal-close" type="button" aria-label="Close project details" (click)="closeProject()">
-          <i class="pi pi-times" aria-hidden="true"></i>
-        </button>
-      </div>
-
-      <p class="project-modal__desc">{{ project.description }}</p>
-
-      @if (project.technologies.length) {
-        <h4 class="project-modal__heading">Technologies</h4>
-        <div class="chips">
-          @for (tech of project.technologies; track tech) {
-            <span class="chip">{{ tech }}</span>
-          }
-        </div>
-      }
-
-      <h4 class="project-modal__heading">Key Contributions</h4>
-      <ul class="project-modal__list">
-        @for (item of project.contributions; track item) {
-          <li>{{ item }}</li>
-        }
-      </ul>
-
-      @if (project.githubUrl || project.demoUrl) {
-        <div class="project-card__links mt-4">
-          @if (project.githubUrl) {
-            <a class="btn-cv" [href]="project.githubUrl" target="_blank" rel="noopener noreferrer">
-              <i class="pi pi-github" aria-hidden="true"></i>
-              GitHub Repository
-            </a>
-          }
-          @if (project.demoUrl) {
-            <a class="project-link project-link--primary" [href]="project.demoUrl" target="_blank" rel="noopener noreferrer">
-              <i class="pi pi-external-link" aria-hidden="true"></i>
-              Live Demo
-            </a>
-          }
-        </div>
-      }
-    </div>
-  </div>
-}

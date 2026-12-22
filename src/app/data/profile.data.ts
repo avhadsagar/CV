@@ -9,7 +9,6 @@ export const PROFILE: ProfileData = {
     'Angular & React Developer',
     'Full-Stack Web Developer',
   ],
-  availability: 'Open to Opportunities',
   shortIntro:
     'Passionate software developer and prompt engineer skilled in Angular, React.js, Next.js, and Node.js, with experience on job portal, education LMS, and enterprise management projects.',
   about:

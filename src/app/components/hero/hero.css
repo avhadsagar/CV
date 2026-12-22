@@ -61,40 +61,6 @@
   z-index: 1;
 }
 
-.hero__status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0 0 1.1rem;
-  padding: 0.36rem 0.9rem;
-  border-radius: 999px;
-  border: 1px solid rgba(52, 211, 153, 0.38);
-  background: rgba(16, 185, 129, 0.14);
-  color: #a7f3d0;
-  font-size: 0.82rem;
-  font-weight: 600;
-  animation: fade-up 0.65s ease both;
-}
-
-.hero__status-dot {
-  width: 0.52rem;
-  height: 0.52rem;
-  border-radius: 50%;
-  background: #34d399;
-  box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25);
-  animation: status-pulse 2s ease-in-out infinite;
-}
-
-@keyframes status-pulse {
-  0%,
-  100% {
-    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.22);
-  }
-  50% {
-    box-shadow: 0 0 0 7px rgba(52, 211, 153, 0.06);
-  }
-}
-
 .hero__hello {
   margin: 0 0 0.4rem;
   color: #93c5fd;
